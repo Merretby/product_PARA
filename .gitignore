@@ -1,0 +1,9 @@
+node_modules
+dist
+test-results
+.vercel
+scripts/.cache
+__pycache__
+.venv
+*.pdf
+.DS_Store

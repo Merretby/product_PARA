@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@import "@fontsource-variable/figtree";
+@import "@fontsource/marcellus";
+
+@theme {
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Marcellus", Georgia, serif;
+  --color-forest: #0f4c3a;
+  --color-forest-dark: #0a3528;
+  --color-sage: #eef4f0;
+  --color-gold: #b48a3c;
+  --color-ink: #1c2824;
+  --color-muted: #5d6a65;
+  --color-line: #e3e7e5;
+  --color-clay: #a43a26;
+  --color-clay-soft: #fcf3f0;
+}
+
+@layer base {
+  html { color: var(--color-ink); background: #fff; scroll-padding-top: 5rem; }
+  body { font-family: var(--font-sans); -webkit-text-size-adjust: 100%; }
+  button, select, summary { cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+  dialog { margin: auto; }
+  dialog::backdrop { background: rgb(10 53 40 / 0.45); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 font-semibold transition-colors disabled:opacity-50;
+  }
+  .btn-primary { @apply bg-forest text-white hover:bg-forest-dark; }
+  .btn-secondary { @apply border border-line bg-white text-forest hover:border-forest; }
+  .btn-danger { @apply bg-clay text-white hover:brightness-90; }
+  .field {
+    @apply h-12 w-full rounded-xl border border-line bg-white px-3.5 text-base text-ink hover:border-forest/40 focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/15;
+  }
+}
